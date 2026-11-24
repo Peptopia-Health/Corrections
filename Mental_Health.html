@@ -50,7 +50,7 @@
         
         body {
             background-color: var(--bg);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'DM Sans', sans-serif;
             color: var(--text);
         }
 
@@ -199,6 +199,10 @@
         .click-continue-pulse { display: inline-block; font-weight: 800; font-size: 1.35rem; color: white; background: var(--accent); padding: 0.75rem 2rem; border-radius: 2rem; box-shadow: 0 0 15px var(--accent); animation: pulseBtn 2s infinite; cursor: pointer;}
         @keyframes pulseBtn { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); } 70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } }
     </style>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style id="corr-refresh-1126">
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+    </style>
 </head>
 <body class="p-4 md:p-8 text-xl">
 
@@ -321,7 +325,7 @@
                         <div>
                             <h3 class="font-bold text-gray-800 border-b border-pink-200 pb-1 mb-2 uppercase text-base">⚖️ Safety & Restraints</h3>
                             <ul class="list-disc ml-5 text-gray-700 text-lg space-y-2">
-                                <li><strong>Restraints:</strong> Used strictly as a last resort for imminent physical danger. Adult orders must be renewed every <span class="time-frame">4 hours</span>. Monitor physical needs and circulation every <span class="time-frame">15-30 minutes</span>.</li>
+                                <li><strong>Restraints:</strong> Used strictly as a last resort for imminent physical danger. Adult authorizations must be renewed every <span class="time-frame">4 hours</span>. Monitor physical needs and circulation every <span class="time-frame">15-30 minutes</span>.</li>
                                 <li><strong>Rule of Caution:</strong> Always err on the side of caution with interventions and watch levels.</li>
                                 <li><strong>Referrals:</strong> All emergent referrals must be <strong>CALLED</strong> to the provider immediately.</li>
                                 <li><strong>Conflict:</strong> If clinicians disagree on triage level: Talk it out first → then seek supervisor guidance.</li>
@@ -365,7 +369,7 @@
                     <p>🎯 <strong>NEED TO KNOW:</strong> All patients must have the opportunity DAILY to request mental health care.</p>
                     <p>🎯 <strong>NEED TO KNOW:</strong> If a sick call request describes clinical symptoms, a face-to-face encounter must occur within <span class="time-frame">24 hours</span>.</p>
                     <p>🎯 <strong>NEED TO KNOW:</strong> In SOAPE documentation, the 'E' stands for Education provided to the patient.</p>
-                    <p>🎯 <strong>NEED TO KNOW:</strong> Restraints are a last resort; adult orders expire every <span class="time-frame">4 hours</span>, and circulation must be checked every <span class="time-frame">15-30 minutes</span>.</p>
+                    <p>🎯 <strong>NEED TO KNOW:</strong> Restraints are a last resort; adult authorizations expire every <span class="time-frame">4 hours</span>, and circulation must be checked every <span class="time-frame">15-30 minutes</span>.</p>
                     <p>🎯 <strong>NEED TO KNOW:</strong> Always err on the "Rule of Caution" when assigning watch levels or interventions.</p>
                     <p>🎯 <strong>NEED TO KNOW:</strong> Asking "Why" questions is a non-therapeutic communication barrier that puts patients on the defensive.</p>
                     <p>🎯 <strong>NEED TO KNOW:</strong> Open-ended statements like "Tell me more about that experience" promote therapeutic autonomy.</p>
@@ -498,7 +502,7 @@ const QUESTIONS = [
   { id: 25, topic: 'SOAPE Notes', text: "In the SOAPE documentation framework, what does the 'E' stand for?", type: 'MC', options: ["Emergency", "Evaluation", "Education", "Evidence"], answer: 2, rationale: "Correct! SOAPE stands for Subjective, Objective, Assessment, Plan, and Education." },
   { id: 26, topic: 'SCR Logs', text: "Which of the following data points must be tracked in the SCR (Sick Call Request) logs? (Select All That Apply)", type: 'SATA', options: ["Date of receipt", "Patient's favorite color", "Date of triage (<24h)", "Date of completion", "Provider's home phone"], answer: [0, 2, 3], rationale: "Correct! SCR logs must track the date of receipt, the date of triage (which must be <24 hours), and the date of completion." },
   { id: 27, topic: 'Safety & Restraints', text: "Physical restraints are used routinely as a first-line intervention for uncooperative patients.", type: 'TF', answer: false, rationale: "Incorrect. Restraints are strictly a LAST RESORT for imminent physical danger." },
-  { id: 28, topic: 'Restraint Orders', text: "For adult patients, restraint orders must be renewed every:", type: 'MC', options: ["1 hour", "4 hours", "12 hours", "24 hours"], answer: 1, rationale: "Correct! Adult restraint orders expire and must be renewed every 4 hours." },
+  { id: 28, topic: 'Restraint Authorizations', text: "For adult patients, restraint authorizations must be renewed every:", type: 'MC', options: ["1 hour", "4 hours", "12 hours", "24 hours"], answer: 1, rationale: "Correct! Adult restraint authorizations expire and must be renewed every 4 hours." },
   { id: 29, topic: 'Restraint Monitoring', text: "When a patient is in restraints, physical needs and circulation must be monitored every:", type: 'MC', options: ["15-30 minutes", "1 hour", "2 hours", "4 hours"], answer: 0, rationale: "Correct! Close monitoring for circulation and basic physical needs must occur every 15 to 30 minutes." },
   { id: 30, topic: 'Clinical Judgment', text: "The 'Rule of Caution' dictates that nurses should always err on the side of caution when assigning watch levels or interventions.", type: 'TF', answer: true, rationale: "Correct! Erring on the side of caution ensures patient safety is prioritized over minimizing interventions." },
   { id: 31, topic: 'Conflict Resolution', text: "If clinicians disagree on a patient's triage priority, what is the protocol step?", type: 'MC', options: ["Immediately escalate to the facility warden", "Talk it out professionally first, then seek supervisor guidance", "Let security decide", "Ignore the disagreement and discharge the patient"], answer: 1, rationale: "Correct! Clinicians should discuss the matter professionally first, and if unresolved, seek supervisor guidance." },
@@ -513,7 +517,7 @@ const QUESTIONS = [
   { id: 40, topic: 'SOAPE Framework', text: "In SOAPE documentation, the 'S' (Subjective) data includes:", type: 'MC', options: ["The patient's vital signs", "The patient's direct quotes and reported symptoms", "The nurse's clinical diagnosis", "The patient's lab results"], answer: 1, rationale: "Correct! Subjective data is what the patient says or reports feeling." },
   { id: 41, topic: 'Clinical Encounters', text: "If a sick call request says 'I need a refill' but describes no clinical symptoms, a face-to-face encounter is still mandatory within 24 hours.", type: 'TF', answer: false, rationale: "Incorrect. The 24-hour face-to-face rule specifically applies if the request describes clinical symptoms." },
   { id: 42, topic: 'Restraint Safety', text: "Why must circulation be checked every 15-30 minutes for a patient in restraints?", type: 'MC', options: ["To prevent deep vein thrombosis", "To ensure the restraints haven't compromised neurovascular integrity", "To keep the patient awake", "To document their pulse rate"], answer: 1, rationale: "Correct! Frequent checks are required to ensure the restraints are not cutting off blood flow or causing nerve damage." },
-  { id: 43, topic: 'Conflict Resolution', text: "It is acceptable for nurses to independently downgrade a suicide watch level if they feel the provider was too cautious.", type: 'TF', answer: false, rationale: "Incorrect. The Rule of Caution applies, and clinicians should talk out disagreements or consult supervisors; they cannot unilaterally downgrade safety orders." },
+  { id: 43, topic: 'Conflict Resolution', text: "It is acceptable for nurses to independently downgrade a suicide watch level if they feel the provider was too cautious.", type: 'TF', answer: false, rationale: "Incorrect. The Rule of Caution applies, and clinicians should talk out disagreements or consult supervisors; they cannot unilaterally downgrade safety directives." },
   { id: 44, topic: 'Therapeutic Communication', text: "Which of the following represents a barrier to therapeutic communication?", type: 'MC', options: ["'It must be very difficult for you right now.'", "'Everything happens for a reason; you will be fine.'", "'I am here to listen.'", "'Tell me more about what triggered this.'"], answer: 1, rationale: "Correct! 'Everything will be fine' is false reassurance, which invalidates the patient's feelings and acts as a barrier." },
   { id: 45, topic: 'Defense Mechanisms', text: "A patient who is secretly angry at their spouse instead yells at their dog. This is:", type: 'MC', options: ["Sublimation", "Reaction Formation", "Displacement", "Projection"], answer: 2, rationale: "Correct! Shifting anger to a less-threatening target is Displacement." },
   { id: 46, topic: 'Lithium Toxicity', text: "Severe diarrhea can be both a symptom of Lithium toxicity and a cause of it (due to dehydration).", type: 'TF', answer: true, rationale: "Correct! Diarrhea is a toxicity sign, and it also causes fluid loss (dehydration), which concentrates Lithium levels further, creating a vicious cycle." },

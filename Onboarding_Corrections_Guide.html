@@ -39,7 +39,7 @@
         
         body {
             background-color: var(--bg);
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'DM Sans', sans-serif;
             color: var(--text);
             line-height: 1.6;
         }
@@ -103,6 +103,20 @@
 
         .exit-btn { background: #475569; color: white; padding: 0.5rem 1.25rem; border-radius: 9999px; font-weight: 700; cursor: pointer; transition: 0.2s; }
         .exit-btn:hover { background: #1e293b; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style id="corr-refresh-1126">
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+@media (prefers-color-scheme: dark){
+ body{background-color:#0f172a!important;color:#e2e8f0!important}
+ .bg-white{background-color:#1e293b!important}
+ .bg-gray-50,.bg-slate-50{background-color:#0f172a!important}
+ .bg-gray-100,.bg-slate-100{background-color:#273449!important}
+ .text-gray-900,.text-gray-800,.text-slate-900,.text-slate-800,.text-gray-700,.text-slate-700,.text-black{color:#e2e8f0!important}
+ .text-gray-600,.text-gray-500,.text-slate-600,.text-slate-500{color:#94a3b8!important}
+ .border-gray-100,.border-gray-200,.border-slate-100,.border-slate-200{border-color:#334155!important}
+ input,select,textarea{background-color:#1e293b!important;color:#e2e8f0!important;border-color:#475569!important}
+}
     </style>
 </head>
 <body class="p-4 md:p-8">
@@ -170,7 +184,7 @@
                 <div class="p-5 bg-blue-50 rounded-2xl border border-blue-100">
                     <h4 class="font-black text-blue-800 uppercase text-xs mb-3">🍏 Abdominal Assessment</h4>
                     <ul class="text-sm space-y-2 text-slate-700">
-                        <li><strong>Order:</strong> <span class="time-frame">Inspection $\rightarrow$ Auscultation $\rightarrow$ Palpation $\rightarrow$ Percussion</span>.</li>
+                        <li><strong>Sequence:</strong> <span class="time-frame">Inspection $\rightarrow$ Auscultation $\rightarrow$ Palpation $\rightarrow$ Percussion</span>.</li>
                         <li><strong>Sounds:</strong> Must occur every <span class="time-frame">5 – 10 seconds</span>.</li>
                         <li><strong>Findings:</strong> Abdomen should be soft and non-distended.</li>
                         <li><strong>Watch for:</strong> Rebound pain (palpation) or hernias (inspection).</li>
@@ -262,7 +276,7 @@
                     <h3 class="font-black text-orange-700 uppercase text-sm tracking-widest">🩹 Wound Assessment</h3>
                     <ul class="space-y-2 text-slate-700">
                         <li><strong>Nutrition:</strong> Adequate <span class="font-bold">Protein and Vitamin C</span> intake is mandatory for tissue repair.</li>
-                        <li><strong>Measurements:</strong> Order must be <span class="time-frame">Length x Width x Depth</span> in centimeters.</li>
+                        <li><strong>Measurements:</strong> Record as <span class="time-frame">Length x Width x Depth</span> in centimeters.</li>
                         <li><strong>Drainage:</strong> Purulent (yellow/green/brown) = Clinical Infection.</li>
                     </ul>
                 </div>
@@ -342,13 +356,13 @@ const QUESTIONS = [
   { id: 3, topic: 'Nurse Referrals', text: "A nurse can refer a patient to the provider at any time.", type: 'TF', answer: true, rationale: "True. Professional judgment allows nurses to refer patients whenever a clinical need is identified." },
   { id: 4, topic: 'Abdominal Assessment', text: "Normal bowel sounds are heard every 5-10 minutes.", type: 'TF', answer: false, rationale: "False. Normal bowel sounds occur every 5 - 10 SECONDS, not minutes." },
   { id: 5, topic: 'Pressure Injuries', text: "Which of the following describes a Stage III pressure injury? (Select all that Apply)", type: 'SATA', options: ["Full-thickness tissue loss.", "Subcutaneous fat may be visible.", "Bone, tendon or muscle are NOT exposed.", "Slough may be present but does not obscure depth of loss.", "Red-pink wound bed with slough."], answer: [0, 1, 2, 3], rationale: "Stage III involves full tissue loss and fat visibility, but no deep structure exposure. Slough is allowed if it doesn't hide the base. A simple red-pink bed is Stage II." },
-  { id: 6, topic: 'Abdominal Assessment', text: "Place the steps to an abdominal assessment into the correct order.", type: 'MC', options: ["Inspection, Palpation, Percussion, Auscultation", "Inspection, Auscultation, Palpation, Percussion", "Palpation, Percussion, Auscultation, Inspection", "Auscultation, Inspection, Palpation, Percussion"], answer: 1, rationale: "Inspection followed by Auscultation is the correct clinical sequence to avoid stimulating false sounds." },
+  { id: 6, topic: 'Abdominal Assessment', text: "Place the steps to an abdominal assessment into the correct sequence.", type: 'MC', options: ["Inspection, Palpation, Percussion, Auscultation", "Inspection, Auscultation, Palpation, Percussion", "Palpation, Percussion, Auscultation, Inspection", "Auscultation, Inspection, Palpation, Percussion"], answer: 1, rationale: "Inspection followed by Auscultation is the correct clinical sequence to avoid stimulating false sounds." },
   { id: 7, topic: 'Safety & Falls', text: "Hold out your hands to break your fall.", type: 'TF', answer: false, rationale: "False. Holding out hands or elbows leads to wrist and joint fractures. Tuck and roll instead." },
   { id: 8, topic: 'Safe Patient Handling', text: "When trying to lift a patient that is not cooperative, use a full sling lift and ______more caregivers.", type: 'MC', options: ["one", "two", "three", "four"], answer: 1, rationale: "Two additional caregivers (total of three) are required when lifting an uncooperative patient using a mechanical lift." },
   { id: 9, topic: 'Pressure Injuries', text: "A shallow open ulcer with a red-pink wound bed without slough is typically a Stage III injury.", type: 'TF', answer: false, rationale: "False. This description defines a Stage II pressure injury." },
   { id: 10, topic: 'Occupational Safety', text: "The manual lifting, moving, and repositioning of patients is the single greatest risk factor for overexertion injuries in healthcare workers.", type: 'TF', answer: true, rationale: "True. Manual patient handling accounts for the vast majority of musculoskeletal injuries in the workforce." },
   { id: 11, topic: 'Pressure Injuries', text: "Stage IV pressure injuries involve exposed bone, tendon, or muscle.", type: 'TF', answer: true, rationale: "True. Stage IV is the deepest classification involving structural tissue exposure." },
-  { id: 12, topic: 'Wound Assessment', text: "Wound measurements should be recorded in what order?", type: 'MC', options: ["Length, Depth, Width", "Length, Width, Depth", "Width, Depth, Length", "Area, Depth, Width"], answer: 1, rationale: "The clinical standard is Length x Width x Depth." },
+  { id: 12, topic: 'Wound Assessment', text: "Wound measurements should be recorded in what sequence?", type: 'MC', options: ["Length, Depth, Width", "Length, Width, Depth", "Width, Depth, Length", "Area, Depth, Width"], answer: 1, rationale: "The clinical standard is Length x Width x Depth." },
   { id: 13, topic: 'Nutrition', text: "Which nutrients are most critical for successful wound healing? (Select All That Apply)", type: 'SATA', options: ["Protein", "Vitamin C", "Vitamin K", "Vitamin D", "Calcium"], answer: [0, 1], rationale: "Protein builds tissue; Vitamin C synthesizes collagen. These are the primary requirements for healing." },
   { id: 14, topic: 'Neck Assessment', text: "What is the expected baseline finding for blood vessels in the neck during inspection?", type: 'MC', options: ["Visible carotid pulse", "Distended jugular veins", "No visible veins or arteries", "Pulsating thyroid"], answer: 2, rationale: "No visible veins or arteries is the normal finding for a resting patient." },
   { id: 15, topic: 'Chest Assessment', text: "Which of the following would NOT be found in a normal chest evaluation?", type: 'MC', options: ["Unlabored breathing", "Dry cough", "Equal chest expansion", "No deformities"], answer: 1, rationale: "A dry cough is a pathologic finding and is not present in a normal screening." },
