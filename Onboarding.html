@@ -301,5 +301,14 @@ function showFinalResults() {
     document.getElementById('qc-weak-body').innerHTML = weakHtml || '<p class="text-center font-black text-emerald-600 text-2xl">Perfect Score!</p>';
 }
 </script>
+<style id="autofit-std">
+/* AUTO-FIT — GDS (David, Nov 26, 2026): page opens fitted to the screen; §57 type tokens */
+:root{--fs-body:1rem;--fs-small:0.8125rem}
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+#view-study{max-width:1200px}
+@media(max-width:480px){.site-header{flex-wrap:wrap;padding:14px 12px;row-gap:8px;box-sizing:border-box;max-width:100%}.site-header>div{flex-wrap:wrap;row-gap:8px}}
+</style>
 </body>
 </html>
+<!-- republish 2026-11-24: force Pages CDN refresh -->
