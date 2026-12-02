@@ -83,6 +83,7 @@ h1,h2,h3,h4{font-family:'Outfit',sans-serif}
                 <p id="current-date" class="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1 leading-none"></p>
             </div>
             <div class="flex gap-2 no-print pb-1">
+                <a href="https://x-peps.com/" class="bg-black text-white px-4 py-1.5 rounded-full font-black text-[11px] uppercase hover:bg-gray-800 shadow-md" style="text-decoration:none">Home</a>
                 <button onclick="window.print()" class="bg-black text-white px-4 py-1.5 rounded-full font-black text-[11px] uppercase hover:bg-gray-800 shadow-md">Print Form</button>
                 <button onclick="document.getElementById('intake-form').reset(); updateDashboard();" class="bg-gray-100 text-black px-4 py-1.5 rounded-full font-black text-[11px] uppercase border-2 border-black hover:bg-gray-200 shadow-md">Reset</button>
             </div>
@@ -692,6 +693,10 @@ h1,h2,h3,h4{font-family:'Outfit',sans-serif}
 :root{--fs-body:1rem;--fs-small:0.8125rem}
 html,body{overflow-x:clip}
 img,svg{max-width:100%}
+</style>
+
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #111111 */
+html:not(.dark) body,html[data-theme="light"] body{background:#E0E0E0 !important}
 </style>
 </body>
 </html>

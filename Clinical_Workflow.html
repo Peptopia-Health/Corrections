@@ -930,13 +930,14 @@
 </head>
 <body>
     <!-- Hero -->
-    <div class="hero">
-        <div class="hero-content">
+    <header class="hero">
+        <div class="hero-content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><a href="https://x-peps.com/" style="color:#ffffff;font-family:'Outfit',sans-serif;font-weight:700;text-decoration:none;letter-spacing:.02em">Peptopia Home</a><button id="themeBtn" type="button" aria-label="Toggle dark theme" title="Toggle dark theme" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:18px">&#127769;</button></div>
+            
             <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> Study Guide</div>
             <h1>EHR Clinical Workflow &amp; Documentation</h1>
             <p>Interactive guide for triage, sick calls, detox orders, provider documentation &amp; emergency incident reporting</p>
         </div>
-    </div>
+    </header>
 
     <!-- Progress -->
     <div class="progress-strip">
@@ -2096,4 +2097,12 @@ updateProgress();
 
 
 
+
+<script>
+(function(){var b=document.getElementById('themeBtn');if(!b)return;function paint(){b.innerHTML=document.documentElement.classList.contains('dark')?'&#9728;&#65038;':'&#127769;'}try{var s=localStorage.getItem('peptopia-theme');if(s==='dark'||(!s&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}paint();b.addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('peptopia-theme',d?'dark':'light')}catch(e){}paint();});})();
+</script>
+
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #0C7F72 */
+html:not(.dark) body,html[data-theme="light"] body{background:#DFEEED !important}
+</style>
 </body></html>

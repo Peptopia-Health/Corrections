@@ -246,7 +246,7 @@
 </head>
 <body>
     <header class="hdr">
-        <a href="https://peptopia-health.github.io/" class="hdr-brand">
+        <a href="https://x-peps.com/" class="hdr-brand">
             <div class="logo">P</div>
             <div class="brand">
                 <span class="brand-name">Peptopia</span>
@@ -254,7 +254,7 @@
             </div>
         </a>
         <nav class="nav">
-            <a href="https://peptopia-health.github.io/">Home</a>
+            <a href="https://x-peps.com/">Home</a>
             <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
                 <i class="fa-solid fa-moon"></i>
                 <i class="fa-solid fa-sun"></i>
@@ -636,6 +636,10 @@
 :root{--fs-body:1rem;--fs-small:0.8125rem}
 html,body{overflow-x:clip}
 img,svg{max-width:100%}
+</style>
+
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #7C3AED */
+html:not(.dark) body,html[data-theme="light"] body{background:#EEE5FD !important}
 </style>
 </body>
 </html>

@@ -12,7 +12,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://x-peps.com/og-corrections-banner.png">
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style id="corr-refresh-1126">
+body{font-family:'DM Sans',sans-serif}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+    </style>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -27,12 +32,13 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm p-4 md:p-8">
   <div class="max-w-3xl mx-auto space-y-6">
+    <div class="flex items-center justify-between"><a href="https://x-peps.com/" aria-label="Home" class="inline-flex items-center gap-2 text-decoration-none"><span class="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-pink-500 text-white font-extrabold shadow">P</span><span class="font-bold text-slate-700 dark:text-slate-200 text-sm tracking-wide">Peptopia</span></a><button id="themeBtn" type="button" onclick="toggleCorrTheme()" aria-label="Toggle dark theme" title="Toggle dark theme" class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 shadow flex items-center justify-center text-lg">&#127769;</button></div>
     
     <!-- Header -->
-    <div class="bg-blue-600 text-white p-8 rounded-2xl shadow-xl">
+    <header class="bg-blue-600 text-white p-8 rounded-2xl shadow-xl">
       <h1 class="text-3xl font-bold">COWS Detoxification Guide</h1>
       <p class="text-blue-100 mt-2">Clinical Opiate Withdrawal Scale Assessment</p>
-    </div>
+    </header>
 
     <!-- Core Definition -->
     <div class="card">
@@ -82,5 +88,14 @@
       <p class="mt-4 italic text-sm text-slate-600 dark:text-slate-400">To view or print the exact scoring sheet, you can reference the National Institute on Drug Abuse (NIDA) Clinical Opiate Withdrawal Scale or the ASAM COWS Induction Flow Sheet.</p>
     </div>
   </div>
+
+<script>
+function toggleCorrTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('corr-theme',d?'dark':'light')}catch(e){}var b=document.getElementById('themeBtn');if(b){b.innerHTML=d?'&#9728;&#65038;':'&#127769;'}}
+(function(){try{var s=localStorage.getItem('corr-theme');if(s==='dark'||(!s&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');var b=document.getElementById('themeBtn');if(b){b.innerHTML='&#9728;&#65038;'}}}catch(e){}})();
+</script>
+
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #2563EB */
+html:not(.dark) body,html[data-theme="light"] body{background:#E3EBFC !important}
+</style>
 </body>
 </html>
