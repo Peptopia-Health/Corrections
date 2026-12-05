@@ -26,11 +26,60 @@ h1,h2,h3,h4{font-family:'Outfit',sans-serif}
  input,select,textarea{background-color:#1e293b!important;color:#e2e8f0!important;border-color:#475569!important}
 }
     </style>
-</head>
+<link rel="icon" type="image/png" href="/Corrections/btn-corrections-holo.png">
+    <link rel="apple-touch-icon" href="/Corrections/btn-corrections-holo.png">
+    <style id="corr-hdr-std">
+:root{--hdr:#c9d4f6}
+.site-header{background:var(--hdr);border-radius:14px;padding:5px 12px 5px 8px;display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;margin:0 auto}
+.header-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0}
+.hdr-logo{width:38px;height:38px;border-radius:50%;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.06em;color:#0F172A;text-transform:uppercase}
+.brand-tagline{font-family:'Outfit',sans-serif;font-size:.68rem;color:#64748B;letter-spacing:1.5px;text-transform:uppercase}
+.header-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-link{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:#475569;text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.hdr-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.header-nav + .hdr-actions{margin-left:0}
+.hdr-iconbtn{width:38px;height:38px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;flex:none;text-decoration:none}
+.hdr-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+.hdr-emoji{font-size:19px;background:#fff;border:1px solid #CBD5E1;color:#0F172A}
+.hdr-iconbtn .icon-sun{display:none}
+html.dark .hdr-iconbtn .icon-moon{display:none}
+html.dark .hdr-iconbtn .icon-sun{display:block}
+html.dark .site-header{background:#1E293B}
+html.dark .brand-name{color:#F1F5F9}
+html.dark .brand-tagline{color:#94A3B8}
+html.dark .nav-link{color:#CBD5E1}
+html.dark .hdr-emoji{background:#1E293B;border-color:#475569;color:#F1F5F9}
+.hdr-title{padding:16px 4px 0}
+.hdr-title h1{font-family:'Outfit',sans-serif;font-weight:800;color:#0F172A}
+.hdr-title p.text-blue-100{color:#475569}
+html.dark .hdr-title h1{color:#F1F5F9}
+html.dark .hdr-title p{color:#CBD5E1}
+.hdr-reset{font-family:'Outfit',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#F1F5F9;color:#0F172A;border:2px solid #0F172A;border-radius:999px;padding:6px 14px;cursor:pointer}
+@media print{.hdr-actions{display:none}.site-header{background:#fff}}
+@media (prefers-color-scheme:dark){
+ .site-header{background:#1E293B}
+ .brand-name{color:#F1F5F9}.brand-tagline{color:#94A3B8}.nav-link{color:#CBD5E1}
+ .hdr-title h1{color:#F1F5F9}.hdr-title p{color:#CBD5E1}
+}
+</style>
+    </head>
 <body class="p-6 bg-gray-50">
     <div class="max-w-3xl mx-auto space-y-6">
         
-        <!-- Sliding Scale Block -->
+        <header class="site-header">
+      <a class="header-brand" href="index.html">
+        <img class="hdr-logo" src="/Corrections/btn-corrections-holo.png" alt="Peptopia Health">
+        <span class="brand-text"><span class="brand-name">Peptopia</span><span class="brand-tagline">Health &amp; Wellness</span></span>
+      </a>
+      <div class="hdr-actions">
+        <button class="hdr-iconbtn" type="button" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+        <button class="hdr-iconbtn" type="button" onclick="corrHdrTheme()" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+      </div>
+    </header>
+    <script>(function(){try{var s=localStorage.getItem('corr-hdr-theme');if(s==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();function corrHdrTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('corr-hdr-theme',d?'dark':'light')}catch(e){}}</script>
+    <!-- Sliding Scale Block -->
         <section class="bg-white border-2 border-orange-200 rounded-xl p-6 shadow-sm">
             <h3 class="text-lg font-black uppercase text-orange-700 mb-2">Novolin R Sliding Scale</h3>
             <p class="text-xs text-gray-500 mb-6 italic">Use this section ONLY for Novolin R sliding scale dosing. Verify set doses for others below.</p>

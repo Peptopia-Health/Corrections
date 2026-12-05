@@ -29,16 +29,57 @@ h1,h2,h3,h4{font-family:'Outfit',sans-serif}
     body { font-family: 'Inter', sans-serif; }
     .card { @apply bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6 transition-all duration-300; }
   </style>
-</head>
+<style id="corr-hdr-std">
+:root{--hdr:#c9d4f6}
+.site-header{background:var(--hdr);border-radius:14px;padding:5px 12px 5px 8px;display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;margin:0 auto}
+.header-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0}
+.hdr-logo{width:38px;height:38px;border-radius:50%;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.06em;color:#0F172A;text-transform:uppercase}
+.brand-tagline{font-family:'Outfit',sans-serif;font-size:.68rem;color:#64748B;letter-spacing:1.5px;text-transform:uppercase}
+.header-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-link{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:#475569;text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.hdr-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.header-nav + .hdr-actions{margin-left:0}
+.hdr-iconbtn{width:38px;height:38px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;flex:none;text-decoration:none}
+.hdr-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+.hdr-emoji{font-size:19px;background:#fff;border:1px solid #CBD5E1;color:#0F172A}
+.hdr-iconbtn .icon-sun{display:none}
+html.dark .hdr-iconbtn .icon-moon{display:none}
+html.dark .hdr-iconbtn .icon-sun{display:block}
+html.dark .site-header{background:#1E293B}
+html.dark .brand-name{color:#F1F5F9}
+html.dark .brand-tagline{color:#94A3B8}
+html.dark .nav-link{color:#CBD5E1}
+html.dark .hdr-emoji{background:#1E293B;border-color:#475569;color:#F1F5F9}
+.hdr-title{padding:16px 4px 0}
+.hdr-title h1{font-family:'Outfit',sans-serif;font-weight:800;color:#0F172A}
+.hdr-title p.text-blue-100{color:#475569}
+html.dark .hdr-title h1{color:#F1F5F9}
+html.dark .hdr-title p{color:#CBD5E1}
+.hdr-reset{font-family:'Outfit',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#F1F5F9;color:#0F172A;border:2px solid #0F172A;border-radius:999px;padding:6px 14px;cursor:pointer}
+@media print{.hdr-actions{display:none}.site-header{background:#fff}}
+</style>
+    </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm p-4 md:p-8">
   <div class="max-w-3xl mx-auto space-y-6">
-    <div class="flex items-center justify-between"><a href="https://x-peps.com/" aria-label="Home" class="inline-flex items-center gap-2 text-decoration-none"><span class="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-pink-500 text-white font-extrabold shadow">P</span><span class="font-bold text-slate-700 dark:text-slate-200 text-sm tracking-wide">Peptopia</span></a><button id="themeBtn" type="button" onclick="toggleCorrTheme()" aria-label="Toggle dark theme" title="Toggle dark theme" class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 shadow flex items-center justify-center text-lg">&#127769;</button></div>
-    
-    <!-- Header -->
-    <header class="bg-blue-600 text-white p-8 rounded-2xl shadow-xl">
-      <h1 class="text-3xl font-bold">COWS Detoxification Guide</h1>
+    <header class="corr-hdr">
+    <div class="site-header">
+      <a class="header-brand" href="index.html">
+        <img class="hdr-logo" src="/Corrections/btn-corrections-holo.png" alt="Peptopia Health">
+        <span class="brand-text"><span class="brand-name">Peptopia</span><span class="brand-tagline">Health &amp; Wellness</span></span>
+      </a>
+      <nav class="header-nav"><a href="https://x-peps.com/" class="nav-link">Home</a></nav>
+      <div class="hdr-actions">
+        <button class="hdr-iconbtn" type="button" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+        <button id="themeBtn" type="button" onclick="toggleCorrTheme()" aria-label="Toggle dark theme" title="Toggle dark theme" class="hdr-iconbtn hdr-emoji">&#127769;</button>
+      </div>
+    </div>
+    <div class="hdr-title">
+<h1 class="text-3xl font-bold">COWS Detoxification Guide</h1>
       <p class="text-blue-100 mt-2">Clinical Opiate Withdrawal Scale Assessment</p>
-    </header>
+    </div>
+  </header>
 
     <!-- Core Definition -->
     <div class="card">
