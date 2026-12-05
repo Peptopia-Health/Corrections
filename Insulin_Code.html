@@ -30,26 +30,54 @@ h1,h2,h3,h4{font-family:'Outfit',sans-serif}
     <link rel="apple-touch-icon" href="/Corrections/btn-corrections-holo.png">
     <style id="corr-hdr-std">
 :root{--hdr:#c9d4f6}
-.site-header{background:var(--hdr);border-radius:14px;padding:5px 12px 5px 8px;display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;margin:0 auto}
-.header-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0}
-.hdr-logo{width:38px;height:38px;border-radius:50%;flex:none}
-.brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.06em;color:#0F172A;text-transform:uppercase}
-.brand-tagline{font-family:'Outfit',sans-serif;font-size:.68rem;color:#64748B;letter-spacing:1.5px;text-transform:uppercase}
-.header-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
-.nav-link{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:#475569;text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap}
-.hdr-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
-.header-nav + .hdr-actions{margin-left:0}
-.hdr-iconbtn{width:38px;height:38px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;flex:none;text-decoration:none}
-.hdr-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+html.dark{--hdr:#16213d}
+
+/* === STANDARD HEADER BAR (slim, rounded, pastel family) === */
+.peptopia-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  background:var(--hdr);border-radius:14px;padding:5px 12px 5px 8px;
+}
+.hdr-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0}
+.hdr-logo{width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+.hdr-wordmark{line-height:1.15}
+.hdr-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:#1e1b4b;white-space:nowrap}
+.hdr-tag{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#5B6B82;text-transform:uppercase}
+.dark .hdr-name{color:#f1f5f9}
+.dark .hdr-tag{color:#94a3b8}
+.hdr-actions{display:flex;align-items:center;gap:.55rem;flex-shrink:0}
+.hdr-quiz-btn{
+  font-family:'Outfit',sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--header-bg);color:#fff;border:2px solid var(--accent);border-radius:2rem;
+  padding:0 .95rem;height:38px;cursor:pointer;transition:all .2s;
+}
+.hdr-quiz-btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.peptopia-iconbtn{
+  width:38px;height:38px;border-radius:50%;border:none;background:none;padding:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block;
+  box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.hdr-theme-btn .icon-sun{display:none}
+.dark .hdr-theme-btn .icon-sun{display:block}
+.dark .hdr-theme-btn .icon-moon{display:none}
+@media (max-width:640px){
+  .hdr-name{font-size:.64rem;letter-spacing:.07em}
+  .hdr-tag{font-size:.42rem;letter-spacing:.2em}
+  .hdr-brand{gap:.45rem}
+  .hdr-logo{width:38px;height:38px}
+  .peptopia-iconbtn,.peptopia-iconbtn img{width:34px;height:34px}
+  .hdr-quiz-btn{height:34px}
+  .hdr-actions{gap:5px}
+}
+@media (max-width:400px){
+  .hdr-logo{width:34px;height:34px}
+  .peptopia-iconbtn,.peptopia-iconbtn img{width:32px;height:32px}
+  .hdr-quiz-btn{height:32px;font-size:.72rem;padding:0 .7rem}
+}
+.hdr-navlink{font-family:'Outfit',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#475569;text-decoration:none;padding:8px 6px;white-space:nowrap}
+html.dark .hdr-navlink{color:#CBD5E1}
 .hdr-emoji{font-size:19px;background:#fff;border:1px solid #CBD5E1;color:#0F172A}
-.hdr-iconbtn .icon-sun{display:none}
-html.dark .hdr-iconbtn .icon-moon{display:none}
-html.dark .hdr-iconbtn .icon-sun{display:block}
-html.dark .site-header{background:#1E293B}
-html.dark .brand-name{color:#F1F5F9}
-html.dark .brand-tagline{color:#94A3B8}
-html.dark .nav-link{color:#CBD5E1}
 html.dark .hdr-emoji{background:#1E293B;border-color:#475569;color:#F1F5F9}
 .hdr-title{padding:16px 4px 0}
 .hdr-title h1{font-family:'Outfit',sans-serif;font-weight:800;color:#0F172A}
@@ -57,10 +85,11 @@ html.dark .hdr-emoji{background:#1E293B;border-color:#475569;color:#F1F5F9}
 html.dark .hdr-title h1{color:#F1F5F9}
 html.dark .hdr-title p{color:#CBD5E1}
 .hdr-reset{font-family:'Outfit',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#F1F5F9;color:#0F172A;border:2px solid #0F172A;border-radius:999px;padding:6px 14px;cursor:pointer}
-@media print{.hdr-actions{display:none}.site-header{background:#fff}}
+@media print{.peptopia-hdr{display:none !important}}
 @media (prefers-color-scheme:dark){
- .site-header{background:#1E293B}
- .brand-name{color:#F1F5F9}.brand-tagline{color:#94A3B8}.nav-link{color:#CBD5E1}
+ .peptopia-hdr{background:#16213d}
+ .hdr-name{color:#F1F5F9}.hdr-tag{color:#94A3B8}.hdr-navlink{color:#CBD5E1}
+ .hdr-emoji{background:#1E293B;border-color:#475569;color:#F1F5F9}
  .hdr-title h1{color:#F1F5F9}.hdr-title p{color:#CBD5E1}
 }
 </style>
@@ -68,16 +97,19 @@ html.dark .hdr-title p{color:#CBD5E1}
 <body class="p-6 bg-gray-50">
     <div class="max-w-3xl mx-auto space-y-6">
         
-        <header class="site-header">
-      <a class="header-brand" href="index.html">
-        <img class="hdr-logo" src="/Corrections/btn-corrections-holo.png" alt="Peptopia Health">
-        <span class="brand-text"><span class="brand-name">Peptopia</span><span class="brand-tagline">Health &amp; Wellness</span></span>
-      </a>
-      <div class="hdr-actions">
-        <button class="hdr-iconbtn" type="button" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
-        <button class="hdr-iconbtn" type="button" onclick="corrHdrTheme()" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
-      </div>
-    </header>
+        <header class="peptopia-hdr">
+    <a class="hdr-brand" href="index.html">
+      <img class="hdr-logo" src="/Corrections/btn-corrections-holo.png" alt="Peptopia Health">
+      <span class="hdr-wordmark">
+        <span class="hdr-name">PEPTOPIA HEALTH, LLC</span><br>
+        <span class="hdr-tag">Corrections Nursing</span>
+      </span>
+    </a>
+    <div class="hdr-actions">
+      <button class="peptopia-iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+      <button class="peptopia-iconbtn hdr-theme-btn" type="button" onclick="corrHdrTheme()" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+    </div>
+  </header>
     <script>(function(){try{var s=localStorage.getItem('corr-hdr-theme');if(s==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();function corrHdrTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('corr-hdr-theme',d?'dark':'light')}catch(e){}}</script>
     <!-- Sliding Scale Block -->
         <section class="bg-white border-2 border-orange-200 rounded-xl p-6 shadow-sm">
