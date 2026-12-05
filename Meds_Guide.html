@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medication List — Mini Guide</title>
+<meta name="description" content="One-page mini guide to the 41 medications on the Martinsburg VA lists — every drug name with a one-line plain-language description.">
+<link rel="icon" type="image/png" href="/Corrections/btn-corrections-holo.png">
+<link rel="apple-touch-icon" href="/Corrections/btn-corrections-holo.png">
+<meta property="og:image" content="https://x-peps.com/og-corrections-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-peps.com/og-corrections-banner.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fs-body:1rem; --fs-small:.8125rem;
+  --bg:#e9edfb; --hdr:#c9d4f6;
+  --surface:#ffffff; --surface-alt:#f4f6fd;
+  --border:#c3cde8; --text:#0f172a; --text-muted:#475569;
+  --orange:#E85D00;
+  --violet:#6C4FE0; --violet-soft:#efeafd;
+  --guideorange:#F06000; --guideorange-soft:#fff0e6;
+  --teal:#0F766E; --teal-soft:#e6f5f2;
+}
+html.dark{
+  --bg:#0a0a1a; --hdr:#16213d;
+  --surface:#0f172a; --surface-alt:#16213d;
+  --border:#334155; --text:#e2e8f0; --text-muted:#94a3b8;
+  --orange:#ff8a3d;
+  --violet:#a78bfa; --violet-soft:rgba(108,79,224,.18);
+  --guideorange:#ffa25e; --guideorange-soft:rgba(240,96,0,.16);
+  --teal:#2dd4bf; --teal-soft:rgba(15,118,110,.22);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@media screen{ html,body{overflow-x:clip} }
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;font-size:var(--fs-body);line-height:1.55;padding:10px 12px 28px}
+img,svg{max-width:100%}
+.wrap{max-width:960px;margin:0 auto}
+/* === slim rounded header bar (Dec 4 standard, Portal powder-blue family) === */
+.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:var(--hdr);border-radius:14px;padding:5px 12px 5px 8px;max-width:960px;margin:0 auto}
+.hdr-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0}
+.hdr-logo{width:46px;height:46px;border-radius:50%;flex-shrink:0;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+.hdr-wordmark{line-height:1.15}
+.hdr-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:#1e1b4b;white-space:nowrap}
+html.dark .hdr-name{color:#f1f5f9}
+.hdr-tag{display:block;font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#5B6B82;text-transform:uppercase}
+html.dark .hdr-tag{color:#94a3b8}
+.hdr-actions{display:flex;align-items:center;gap:.55rem;flex-shrink:0}
+.hdr-date{font-size:var(--fs-small);font-weight:600;color:#33415e;white-space:nowrap}
+html.dark .hdr-date{color:#c7d2fe}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.hdr-theme-btn .icon-sun{display:none}
+html.dark .hdr-theme-btn .icon-sun{display:block}
+html.dark .hdr-theme-btn .icon-moon{display:none}
+/* === title block (tight under header) === */
+h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.9rem;line-height:1.12;color:var(--orange);margin:10px 0 2px}
+.hero{font-size:1.06rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intro{margin-top:6px}
+mark{background:#FEF08A;color:#111;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:2px}
+html.dark mark{color:#111}
+/* === drug cards === */
+.drug{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:12px}
+.drug-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .6rem}
+.drug-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.15}
+.drug-generic{font-weight:500;color:var(--text-muted);font-size:1.02rem}
+.chip{margin-left:auto;font-size:var(--fs-small);font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.22rem .6rem;border-radius:999px;white-space:nowrap}
+.chip-violet{background:var(--violet-soft);color:var(--violet)}
+.chip-orange{background:var(--guideorange-soft);color:var(--guideorange)}
+.chip-teal{background:var(--teal-soft);color:var(--teal)}
+.drug p{margin-top:6px}
+.drug .how{margin-top:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair .drug{margin-top:12px}
+/* === diagrams === */
+.diagram{background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:10px 12px 6px;margin-top:10px}
+.diagram figcaption{font-size:var(--fs-small);color:var(--text-muted);text-align:center;padding:4px 0 2px}
+.diagram svg{display:block;margin:0 auto}
+.svg-label{font-family:'Outfit',sans-serif;font-weight:700}
+.svg-small{font-family:'DM Sans',sans-serif}
+/* === medication list === */
+.medlist{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px 10px;margin-top:12px}
+.medlist h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:6px}
+.med-cols{columns:2;column-gap:2.4rem}
+.med{padding:5px 0;border-bottom:1px solid var(--border);break-inside:avoid;-webkit-column-break-inside:avoid}
+.med-name{font-family:'Outfit',sans-serif;font-weight:700}
+@media (max-width:640px){.med-cols{columns:1}}
+/* === context band === */
+.context{background:var(--violet-soft);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-top:12px}
+.context h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:4px}
+/* === sources drop-down === */
+details.sources{margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 16px}
+details.sources summary{font-family:'Outfit',sans-serif;font-weight:700;cursor:pointer;font-size:1rem}
+details.sources ul{margin:8px 0 4px 1.1rem;font-size:var(--fs-small)}
+details.sources li{margin:3px 0}
+a{color:#2563eb}
+html.dark a{color:#7db4ff}
+footer{margin-top:14px;text-align:center;font-size:var(--fs-small);color:var(--text-muted)}
+footer .note{display:inline-block;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.25rem .8rem;margin-bottom:6px}
+@media (max-width:640px){
+  .hdr-logo{width:38px;height:38px}
+  .peptopia-iconbtn,.peptopia-iconbtn img{width:34px;height:34px}
+  .hdr-actions{gap:5px}
+  .hero{white-space:normal}
+  .pair{grid-template-columns:1fr}
+  h1{font-size:1.55rem}
+}
+@media (max-width:400px){
+  .hdr-logo{width:34px;height:34px}
+  .peptopia-iconbtn,.peptopia-iconbtn img{width:32px;height:32px}
+  .hdr-name{font-size:.64rem;letter-spacing:.07em}
+  .hdr-tag{font-size:.42rem;letter-spacing:.2em}
+  .hdr-date{display:none}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .peptopia-hdr{display:none}
+  footer .brand-line{display:none}
+  .drug,.context{break-inside:avoid}
+  details.sources{display:none}
+}
+</style>
+
+</head>
+<body>
+<header class="peptopia-hdr">
+  <a class="hdr-brand" href="index.html">
+    <img class="hdr-logo" src="/Corrections/btn-corrections-holo.png" alt="Peptopia Health">
+    <span class="hdr-wordmark">
+      <span class="hdr-name">PEPTOPIA HEALTH, LLC</span>
+      <span class="hdr-tag">Nursing Education</span>
+    </span>
+  </a>
+  <div class="hdr-actions">
+    <span class="hdr-date">Dec 5, 2026</span>
+    <button class="peptopia-iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+    <button class="peptopia-iconbtn hdr-theme-btn" onclick="toggleTheme()" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Medication List</h1>
+  <p class="hero">The 41 medications on the Martinsburg VA lists — every name with a one-line plain-English description.</p>
+  <p class="intro">A one-page reference compiled from the Martinsburg VA Medical Center medication lists. Drug names and one-line descriptions only — no patient information.</p>
+
+  <section class="medlist">
+    <h2>The medications, A&ndash;Z</h2>
+    <div class="med-cols">
+      <div class="med"><span class="med-name">Acyclovir</span> — antiviral for herpes infections.</div>
+      <div class="med"><span class="med-name">Amlodipine</span> — calcium channel blocker for blood pressure.</div>
+      <div class="med"><span class="med-name">Apixaban</span> — blood thinner; prevents clots and stroke.</div>
+      <div class="med"><span class="med-name">Aripiprazole</span> — antipsychotic for schizophrenia and bipolar disorder.</div>
+      <div class="med"><span class="med-name">Aspirin</span> — pain reliever and blood thinner.</div>
+      <div class="med"><span class="med-name">Atomoxetine</span> — non-stimulant ADHD medication.</div>
+      <div class="med"><span class="med-name">Azelastine</span> — nasal antihistamine spray for allergies.</div>
+      <div class="med"><span class="med-name">Biotene Mouthwash</span> — dry-mouth rinse.</div>
+      <div class="med"><span class="med-name">Buprenorphine/Naloxone</span> — treats opioid use disorder.</div>
+      <div class="med"><span class="med-name">Bupropion</span> — antidepressant; also aids smoking cessation.</div>
+      <div class="med"><span class="med-name">Buspirone</span> — anti-anxiety medication.</div>
+      <div class="med"><span class="med-name">Cetirizine</span> — antihistamine for allergies.</div>
+      <div class="med"><span class="med-name">Clopidogrel</span> — blood thinner; prevents clots.</div>
+      <div class="med"><span class="med-name">Cyanocobalamin (Vitamin B12)</span> — treats B12 deficiency.</div>
+      <div class="med"><span class="med-name">Ergocalciferol (Vitamin D2)</span> — treats vitamin D deficiency.</div>
+      <div class="med"><span class="med-name">Escitalopram</span> — SSRI antidepressant.</div>
+      <div class="med"><span class="med-name">Ezetimibe</span> — lowers cholesterol.</div>
+      <div class="med"><span class="med-name">Ferrous Gluconate</span> — iron supplement for anemia.</div>
+      <div class="med"><span class="med-name">Fluoxetine</span> — SSRI antidepressant.</div>
+      <div class="med"><span class="med-name">Fluticasone, Nasal</span> — steroid nasal spray for allergies.</div>
+      <div class="med"><span class="med-name">Fluticasone/Salmeterol</span> — inhaled steroid and bronchodilator for asthma/COPD.</div>
+      <div class="med"><span class="med-name">Folic Acid</span> — B vitamin; treats folate deficiency.</div>
+      <div class="med"><span class="med-name">Gabapentin</span> — nerve pain and seizure medication.</div>
+      <div class="med"><span class="med-name">Lactobacillus Acidophilus</span> — probiotic for gut health.</div>
+      <div class="med"><span class="med-name">Lidocaine Patch</span> — topical pain relief.</div>
+      <div class="med"><span class="med-name">Losartan</span> — blood pressure medication (ARB).</div>
+      <div class="med"><span class="med-name">Magnesium Oxide</span> — magnesium supplement and antacid.</div>
+      <div class="med"><span class="med-name">Metoprolol Succinate</span> — beta blocker (extended release) for blood pressure and heart failure.</div>
+      <div class="med"><span class="med-name">Metoprolol Tartrate</span> — beta blocker (immediate release).</div>
+      <div class="med"><span class="med-name">Multivitamins</span> — daily vitamin supplement.</div>
+      <div class="med"><span class="med-name">Nicotine Patch</span> — smoking cessation aid.</div>
+      <div class="med"><span class="med-name">Olodaterol/Tiotropium</span> — inhaled bronchodilator combo for COPD.</div>
+      <div class="med"><span class="med-name">Oxybutynin</span> — treats overactive bladder.</div>
+      <div class="med"><span class="med-name">Pantoprazole</span> — proton pump inhibitor for acid reflux.</div>
+      <div class="med"><span class="med-name">Paroxetine</span> — SSRI antidepressant.</div>
+      <div class="med"><span class="med-name">Polyethylene Glycol 3350</span> — laxative for constipation.</div>
+      <div class="med"><span class="med-name">Prednisone</span> — steroid; reduces inflammation.</div>
+      <div class="med"><span class="med-name">Risperidone</span> — antipsychotic.</div>
+      <div class="med"><span class="med-name">Thiamine (Vitamin B1)</span> — treats B1 deficiency.</div>
+      <div class="med"><span class="med-name">Venlafaxine</span> — SNRI antidepressant.</div>
+      <div class="med"><span class="med-name">Vitamin D</span> — vitamin D supplement.</div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="note">Independent research summary — not medical advice.</span><br>
+    <span class="brand-line">Peptopia Health, LLC · Mini Guide · Dec 5, 2026</span>
+  </footer>
+</main>
+<script>
+function toggleTheme(){ document.documentElement.classList.toggle('dark'); }
+</script>
+
+<!-- ===== PGT FLOATING TRIO v1 (item 3 standard: return + index + up, bottom-right) ===== -->
+<style id="pgt-trio-style">
+.pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
+.pgt-stack .toc-top{position:static !important;flex:none;margin:0}
+.pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
+.pgt-disc{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),#b9cdf3 46%,#7d9bdb);border:2px solid #2b3a5e !important;color:#2b3a5e;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.35)}
+.pgt-btn img{width:46px;height:46px;display:block;border-radius:50%}
+.pgt-return[hidden],.pgt-up[hidden]{display:none !important}
+.pgt-pop{position:fixed;inset:0;background:rgba(10,14,24,.66);z-index:10050;display:none;align-items:center;justify-content:center;padding:16px}
+.pgt-pop.open{display:flex}
+.pgt-card{background:#fff;color:#1c2a21;border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',system-ui,sans-serif}
+html.dark .pgt-card,body.dark .pgt-card,[data-theme="dark"] .pgt-card{background:#161c2b;color:#e9edfb}
+.pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.pgt-card ol{margin:0;padding-left:20px}
+.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card a{color:inherit;text-decoration:none;font-weight:600}
+.pgt-x{background:none;border:0;font-size:1.25rem;cursor:pointer;color:inherit;line-height:1;padding:2px 6px}
+@media print{.pgt-stack,.pgt-pop{display:none !important}}
+</style>
+<div class="pgt-stack" id="pgtStack">
+  <button type="button" class="pgt-btn pgt-disc pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><svg viewBox="0 0 24 24" width="19" height="19" style="display:block" aria-hidden="true"><g transform="rotate(-90 12 12)"><path d="M12 2.5 21.5 12h-6v9.5h-7V12h-6Z" fill="currentColor"/></g></svg></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="Index" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-disc pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="19" height="19" style="display:block" aria-hidden="true"><path d="M12 2.5 21.5 12h-6v9.5h-7V12h-6Z" fill="currentColor"/></svg></button>
+</div>
+<div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
+  <div class="pgt-card">
+    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index">&#10005;</button></h3>
+    <ol id="pgtList"></ol>
+  </div>
+</div>
+<script>
+(function(){
+  var stack=document.getElementById('pgtStack'); if(!stack||stack.dataset.done) return; stack.dataset.done='1';
+  var up=document.getElementById('pgtUp');
+  var toc=document.querySelector('.toc-top');
+  if(toc){ stack.appendChild(toc); } else if(up){ up.hidden=false; }
+  if(up){ up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+  var ret=document.getElementById('pgtReturn'), pos=null;
+  try{ var sv=sessionStorage.getItem('pgtPos'); if(sv!==null && sv!==''){ var n=parseInt(sv,10); if(!isNaN(n)){ pos=n; ret.hidden=false; } } }catch(e){}
+  function arm(){ pos=window.scrollY||window.pageYOffset||0; ret.hidden=false; try{ sessionStorage.setItem('pgtPos',String(pos)); }catch(e){} }
+  document.addEventListener('click',function(ev){
+    var t=ev.target; var a=(t&&t.closest)?t.closest('a[href^="#"]'):null;
+    if(a && !a.classList.contains('toc-top')) arm();
+  },true);
+  ret.addEventListener('click',function(){ if(pos!==null){ window.scrollTo({top:pos,behavior:'smooth'}); } });
+  var pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'), built=false;
+  function build(){
+    if(built) return; built=true;
+    var links=document.querySelectorAll('.index ol a[href^="#"], .index ul a[href^="#"]');
+    var items=[], seen={};
+    if(links.length){ for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh, text:links[i].textContent.trim()}); } }
+    else{
+      var hs=document.querySelectorAll('h2, h3'); var n=0;
+      for(var j=0;j<hs.length;j++){
+        var h=hs[j];
+        if(h.closest && h.closest('.pgt-pop')) continue;
+        var txt=(h.textContent||'').trim().replace(/\s+/g,' ');
+        if(!txt || txt.length<3) continue;
+        var id=h.id || (h.parentElement && h.parentElement.id ? h.parentElement.id : '');
+        if(!id){ n++; id='pgt-sec-'+n; h.id=id; }
+        var hh='#'+id;
+        if(seen[hh]) continue; seen[hh]=1;
+        items.push({href:hh, text:txt});
+        if(items.length>=40) break;
+      }
+    }
+    for(var k=0;k<items.length;k++){
+      if(!items[k].text) continue;
+      var li=document.createElement('li'); var a=document.createElement('a');
+      a.setAttribute('href',items[k].href); a.textContent=items[k].text;
+      a.addEventListener('click',function(){ pop.classList.remove('open'); });
+      li.appendChild(a); list.appendChild(li);
+    }
+  }
+  document.getElementById('pgtIndex').addEventListener('click',function(){ build(); pop.classList.add('open'); });
+  document.getElementById('pgtX').addEventListener('click',function(){ pop.classList.remove('open'); });
+  pop.addEventListener('click',function(ev){ if(ev.target===pop) pop.classList.remove('open'); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') pop.classList.remove('open'); });
+})();
+</script>
+<!-- ===== /PGT FLOATING TRIO ===== -->
+
+<style id="scd-responsive-print-standard">
+/* Standing responsive + print standard — LAST style block; wins every tie. */
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+@page{size:Letter;margin:.6in}
+@media screen{ html,body{overflow-x:clip} }
+img,svg,table{max-width:100%}
+.peptopia-iconbtn:active{transform:translateY(1px)}
+@media (max-width:640px){
+  .pair{grid-template-columns:1fr}
+  .hero{white-space:normal}
+  .drug{padding:12px}
+  .diagram{overflow-x:auto}
+}
+@media print{
+  .peptopia-hdr{display:none!important}
+}
+</style>
+</body>
+</html>
